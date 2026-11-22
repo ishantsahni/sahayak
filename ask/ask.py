@@ -1,5 +1,6 @@
 from dotenv import load_dotenv
 from openai import OpenAI
+import argparse
 
 load_dotenv()
 client = OpenAI()
@@ -14,23 +15,33 @@ USD_TO_INR = 95.0
 
 
 def turn_cost(usage):
-    price = PRICES[MODEL]
+    price = PRICES[args.model]
     input_cost = usage.prompt_tokens * price["input"] / 1_000_000
     output_cost = usage.completion_tokens * price["output"] / 1_000_000
     return input_cost + output_cost
 
+parser = argparse.ArgumentParser()
+parser.add_argument("--model", default=MODEL, choices=list(PRICES))
+parser.add_argument("--temperature", type=float, default=0.1)
+parser.add_argument("--system", default="You are a concise, friendly assistant!")
+parser.add_argument("--max-tokens", type=int, default=None)
+args = parser.parse_args()
+print(args)
 
 messages = [
-    {"role": "system", "content": "You are a concise, friendly assistant!"}
+    {"role": "system", "content": args.system}
 ]
+
 
 
 def chat(messages):
     stream = client.chat.completions.create(
-        model=MODEL,
+        model=args.model,
         messages=messages,
         stream=True,
         stream_options={"include_usage": True},
+        temperature=args.temperature,
+        max_completion_tokens=args.max_tokens
     )
 
     reply = ""
@@ -63,7 +74,7 @@ try:
         cost_usd = turn_cost(usage)
         cost_inr = cost_usd * USD_TO_INR
         total_usd = total_usd + cost_usd
-        total_inr = total_usd * cost_inr
+        total_inr = total_usd * USD_TO_INR
         print(f" [prompt: {usage.prompt_tokens} | completion: {usage.completion_tokens} | cost: ${cost_usd:.6f} / ₹{cost_inr:.4f}]")
         print(f" [session total: ${total_inr:.6f} / ₹{total_inr:.4f}]")
 

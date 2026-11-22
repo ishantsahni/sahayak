@@ -6,3 +6,8 @@
 
 ## Section 0.2
 So in this, we basically built a function where we were calling the chat completion API, so we can send the response and ChatGPT was sending us something back, basically the response. As we open the UI of ChatGPT, we have back and forth conversations, so this is what we had. And then we saw the concept that ChatGPT doesn't have any memory and we have to send the end. So in that conversation, whatever we are sending goes under the role of user. Then assistant is whatever, and role system is we are telling that you are a helpful assistant that way. So as the chat increases, so like suppose if in the starting we are sending the first text and it consists of a very big question, but the tokens will be less. While if we are having a conversation for like 30 minutes and we have had back and forth like 100 messages, even if I say okay at the 101, the token consumption there will be much more in comparison to the first, because now the entire chat history, the entire 100 conversations or texts that I sent and the response will be sent. So that is why the consumption will be much more.
+
+## Section 0.3
+So in this section we created file tokens test.py. so basically there is a token library which OpenAI provides us. It is free of cost, so we can see the amount of tokens it will take for our input and output prompt. Basically what it basically does for us is, like, before sending the request we would know how much it will cost us till now. So this is why we use tech token, and we use it to encode our text and to decode it back also. And yeah, that is pretty much it. We are using it to calculate the cost.
+
+## Section 0.4
